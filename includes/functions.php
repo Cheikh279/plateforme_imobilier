@@ -220,7 +220,7 @@ function get_flashes(): array
     return $f;
 }
 
-function old(string $key, string $default = ''): string
+function old(string $key, ?string $default = ''): string
 {
     return e($_SESSION['old'][$key] ?? $default);
 }
