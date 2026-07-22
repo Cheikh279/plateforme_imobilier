@@ -37,6 +37,27 @@ Mot de passe commun : **`demo1234`**
 | Vendeur | vendeur@secursuuf.sn |
 | Acheteur | acheteur@secursuuf.sn |
 
+> ⚠️ Ces comptes ont un mot de passe public : ils sont réservés au **développement local**.
+
+---
+
+## 🔐 Mise en production (durcissement obligatoire)
+
+Le projet est sécurisé pour un usage local. **Avant tout déploiement public**, effectuer ces 3 actions :
+
+1. **Supprimer `install.php`** du serveur. Par sécurité, le fichier refuse déjà de s'exécuter
+   ailleurs qu'en local (`127.0.0.1` / `::1`), mais il doit être retiré en production.
+2. **Régénérer `APP_KEY`** dans `config/config.php` avec une valeur aléatoire unique :
+   ```
+   php -r "echo bin2hex(random_bytes(24));"
+   ```
+   *(à faire avant toute donnée chiffrée ; ne jamais réutiliser la clé de démo.)*
+3. **Sécuriser MySQL** : créer un utilisateur dédié avec mot de passe fort (ne pas garder
+   `root` sans mot de passe) et le renseigner dans `config/config.php`.
+
+Penser aussi à : forcer **HTTPS**, changer les mots de passe des comptes de démonstration,
+et renseigner les vrais numéros **Wave / Orange Money**.
+
 ---
 
 ## ✨ Fonctionnalités (cahier des charges)

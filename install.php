@@ -7,6 +7,21 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/functions.php';
 
+/* ------------------------------------------------------------------ */
+/*  GARDE DE SECURITE                                                  */
+/*  Cet installateur cree/reinitialise la base et seede des comptes    */
+/*  de demo (mot de passe connu). Il ne doit JAMAIS etre accessible    */
+/*  publiquement. On limite son execution a la machine locale.         */
+/*  >> EN PRODUCTION : SUPPRIMEZ CE FICHIER (voir README).             */
+/* ------------------------------------------------------------------ */
+$estLocal = php_sapi_name() === 'cli'
+    || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1', 'localhost'], true);
+if (!$estLocal) {
+    http_response_code(403);
+    exit('Installation desactivee : acces autorise uniquement en local. '
+        . 'Supprimez install.php sur un serveur de production.');
+}
+
 $steps = [];
 $err   = null;
 
