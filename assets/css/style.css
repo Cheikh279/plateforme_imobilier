@@ -1,0 +1,60 @@
+/* Styles personnalises SECURSUUF (complement de Tailwind CDN) */
+
+::selection { background: #0C2340; color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Carte Leaflet : coins arrondis + z-index sous la navbar */
+.leaflet-container { border-radius: 1rem; font-family: 'Plus Jakarta Sans', sans-serif; z-index: 1; }
+.leaflet-popup-content-wrapper { border-radius: 14px; }
+.leaflet-popup-content { margin: 12px 14px; }
+
+/* Marqueur personnalise */
+.terra-pin {
+  display:grid; place-items:center;
+  width:38px; height:38px; border-radius:50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background:#0C2340; color:#fff; box-shadow:0 4px 12px rgba(12,35,64,.5);
+  border:3px solid #fff;
+}
+.terra-pin.vendu { background:#64748b; }
+.terra-pin.reserve { background:#f59e0b; }
+.terra-pin i, .terra-pin span { transform: rotate(45deg); font-weight:700; font-size:12px; }
+
+/* Effet verre */
+.glass { backdrop-filter: blur(14px); background: rgba(255,255,255,.7); }
+.dark .glass { background: rgba(2,6,23,.6); }
+
+/* Ligne de progression verticale (processus verification) */
+.step-line::before {
+  content:''; position:absolute; left:23px; top:48px; bottom:-8px; width:2px;
+  background: linear-gradient(#0C2340, #0E7A3C); opacity:.25;
+}
+.step-item:last-child .step-line::before { display:none; }
+
+/* Masquer le no-script leaflet warning */
+.leaflet-control-attribution { font-size: 10px; }
+
+/* Animations d'apparition */
+.reveal { opacity:0; transform: translateY(20px); transition: all .6s ease; }
+.reveal.in { opacity:1; transform: none; }
+
+/* Gradient texte */
+.text-gradient { background: linear-gradient(90deg,#0C2340,#0E7A3C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* Motif de fond hero */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(12,35,64,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12,35,64,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(30,69,111,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,69,111,.08) 1px, transparent 1px);
+}

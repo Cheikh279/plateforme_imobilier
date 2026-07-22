@@ -1,0 +1,9 @@
+# TERAFI - configuration Apache
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /plateforme_imobilier/404.php
+
+# Empeche l'acces direct aux fichiers sensibles
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>

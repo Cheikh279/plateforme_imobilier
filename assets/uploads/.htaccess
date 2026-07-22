@@ -1,0 +1,7 @@
+# Securite : empeche toute execution de script dans le dossier d'upload
+php_flag engine off
+AddType text/plain .php .phtml .phar .php3 .php4 .php5 .pht .cgi .pl .py .sh
+
+<FilesMatch "\.(php|phtml|phar|php3|php4|php5|pht|cgi|pl|py|sh|exe)$">
+  Require all denied
+</FilesMatch>
