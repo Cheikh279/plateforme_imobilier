@@ -1,3 +1,6 @@
+# --- Secrets : config réelle non versionnée (copier config.sample.php) ---
+/config/config.php
+
 # --- Fichiers téléversés par les utilisateurs (hors du dépôt) ---
 /assets/uploads/*
 !/assets/uploads/.htaccess

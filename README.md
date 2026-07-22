@@ -11,7 +11,13 @@ Stack : **PHP 8.2 + MySQL/MariaDB (XAMPP)** · **Tailwind CSS** · **Leaflet (ca
 
 1. Démarrer **Apache** et **MySQL** dans le panneau de contrôle XAMPP.
 2. Placer le dossier dans `C:\xampp\htdocs\plateforme_imobilier` (déjà fait).
-3. Ouvrir dans le navigateur : **http://localhost/plateforme_imobilier/install.php**
+3. **Créer la configuration** : copier le modèle et renseigner vos valeurs
+   (base de données, `APP_KEY`, numéros Mobile Money) —
+   ```
+   cp config/config.sample.php config/config.php
+   ```
+   *(`config/config.php` n'est pas versionné : il contient vos secrets.)*
+4. Ouvrir dans le navigateur : **http://localhost/plateforme_imobilier/install.php**
    → crée la base `plateforme_immobilier`, les tables et les données de démonstration.
 4. Aller sur **http://localhost/plateforme_imobilier/**
 

@@ -1,6 +1,11 @@
 <?php
 /**
- * Configuration globale de la plateforme
+ * Configuration globale de la plateforme — MODÈLE PUBLIC.
+ *
+ * ▶ Copiez ce fichier en « config/config.php » puis renseignez vos valeurs.
+ *    (config.php n'est PAS versionné : il contient vos secrets.)
+ *
+ *    cp config/config.sample.php config/config.php
  */
 declare(strict_types=1);
 
@@ -8,7 +13,7 @@ declare(strict_types=1);
 const DB_HOST = '127.0.0.1';
 const DB_NAME = 'plateforme_immobilier';
 const DB_USER = 'root';
-const DB_PASS = '';
+const DB_PASS = '';                                   // ⚠️ mettez un mot de passe en production
 const DB_CHARSET = 'utf8mb4';
 
 // -- Application --
@@ -29,13 +34,13 @@ const COLOR_GOLD  = '#C1913A';   // or
 const VERIF_FRAIS     = 30000;                 // frais TOTAL de vérification en FCFA
 const VERIF_ACOMPTE   = 15000;                 // 50 % à régler pour lancer le dossier
 const VERIF_SOLDE     = 15000;                 // 50 % à régler après la finalisation
-const VERIF_WAVE_NUM  = '+221 77 123 45 67';   // numéro Wave de SECURSUUF
-const VERIF_OM_NUM    = '+221 78 123 45 67';   // numéro Orange Money de SECURSUUF
+const VERIF_WAVE_NUM  = '+221 77 000 00 00';   // ▶ votre numéro Wave
+const VERIF_OM_NUM    = '+221 78 000 00 00';   // ▶ votre numéro Orange Money
 
 date_default_timezone_set('Africa/Dakar');
 
-// Cle de chiffrement AES-256 (A PERSONNALISER en production : 32+ caracteres aleatoires)
-const APP_KEY = 'SECURSUUF-2026-cle-secrete-a-changer-en-prod-01';
+// ▶ Clé de chiffrement AES-256 : REMPLACEZ par 32+ caractères aléatoires (unique et secret).
+const APP_KEY = 'CHANGEZ-MOI-par-une-cle-aleatoire-de-32-caracteres-minimum';
 
 /* ------------------------------------------------------------------ */
 /*  EN-TETES DE SECURITE HTTP                                         */
